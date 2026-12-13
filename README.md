@@ -1,19 +1,25 @@
 # SlotLens · Long Tail demo
 
-SlotLens is a Solana execution analytics dashboard built for the CoinGecko API × Superteam Long Tail hackathon. It compares realized swap prices with CoinGecko reference prices and shows network fees and coverage alongside the measurements.
+SlotLens helps Solana long-tail traders and analysts explore execution costs, benchmark venues and understand wallet behavior using CoinGecko API and on-chain data.
+
+**{{HERO_NUMBER}}**
+<!-- Daniel: replace the placeholder with a headline number from the new snapshot. -->
+
+Built for the CoinGecko API × Superteam Long Tail hackathon.
 
 [Live dashboard](https://app.slotlens.io) · [Public API docs](https://docs.slotlens.io)
 
-## Quickstart
+## Setup
 
-Use Node.js 22.12 or later. From a checkout of this repository, run:
+Use Node.js 22.12 or later. The version comes from the Vite dependency; `package.json` does not declare a Node version.
 
 ```sh
+cp env.example .env
 npm install
 npm run dev
 ```
 
-Open the local URL Vite prints, usually [http://127.0.0.1:5173](http://127.0.0.1:5173). Vite forwards requests under `/api/v1` to the public SlotLens API at `https://app.slotlens.io`. To use another API origin, copy `env.example` to `.env.local` and set `VITE_API_BASE_URL` to the origin, without the `/api/v1` suffix.
+Open the local URL Vite prints, usually [http://127.0.0.1:5173](http://127.0.0.1:5173). The `env.example` file contains only `VITE_API_BASE_URL`, which points to the public SlotLens API. Vite forwards `/api/v1` requests to that API.
 
 Run `npm run build` to produce the static frontend in `dist/`. Run `npm run preview` to preview that build with the same API proxy. When serving the static build separately, route `/api/v1` on the frontend origin to the public SlotLens API.
 
@@ -26,6 +32,17 @@ Run `npm run build` to produce the static frontend in `dist/`. Run `npm run prev
 | Tokens | Compare token-level execution costs, reference coverage and confidence grades. |
 | Venues | Compare historical execution costs across venues for the same token, side and size. |
 | Methodology | Read how SlotLens measures price deviations, network fees, confidence and coverage. |
+
+## How CoinGecko API is used
+
+- On-chain DEX trades supply the swap legs on Trades and the observations behind Tokens, Venues and Wallets.
+- Pool discovery and token pool data identify the pools used for the long-tail universe and venue comparisons.
+- Pool OHLCV candles supply minute reference prices for comparing swap execution across Trades, Tokens, Venues and Wallets.
+- Token data and CoinGecko's coin catalog supply token details and help identify long-tail tokens. Some tokens have on-chain pool data without a coin listing.
+
+## How Solana is used
+
+SlotLens reads on-chain transactions through Solana RPC. It adds network fees, including priority fees, transaction outcomes, route details and wallet activity to the CoinGecko trade and price data. This makes it possible to inspect transaction details and failed wallet attempts alongside measured execution costs.
 
 ## Architecture
 
