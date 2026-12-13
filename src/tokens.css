@@ -1,38 +1,73 @@
-/* Design tokens from the Google Stitch design (tailwind.config in the Stitch
-   export, Dec 11). One place for every colour, radius, spacing step and type
-   style; styles.css only reads these variables. */
 :root {
   color-scheme: dark;
 
-  /* Colours */
-  --brand-obsidian: #090f0d;
-  --brand-mint: #2ec4a6;
-  --primary: #55e0c1;
-  --on-primary: #00382d;
-  --primary-container: #2ec4a6;
-  --on-primary-container: #004c3e;
-  --secondary: #a0d1c1;
-  --secondary-container: #1f4f43;
-  --on-secondary-container: #8ebfb0;
-  --tertiary: #ffbaa6;
-  --tertiary-container: #ff9170;
-  --error: #ffb4ab;
-  --error-container: #93000a;
-  --on-error-container: #ffdad6;
-  --surface: #0e1513;
-  --surface-bright: #343b38;
-  --surface-container-lowest: #090f0d;
-  --surface-container-low: #161d1b;
-  --surface-container: #1a211f;
-  --surface-container-high: #252b29;
-  --surface-container-highest: #2f3634;
-  --on-surface: #dde4e0;
-  --on-surface-variant: #bbcac4;
-  --outline: #86948e;
-  --outline-variant: #3c4a45;
-  --primary-30: rgba(85, 224, 193, 0.3);
-  --primary-40: rgba(85, 224, 193, 0.4);
-  --outline-variant-60: rgba(60, 74, 69, 0.6);
+  /* Surfaces and text */
+  --surface-base: #0e1513;
+  --surface-canvas: #090f0d;
+  --surface-panel: #161d1b;
+  --surface-subtle: #1a211f;
+  --surface-raised: #252b29;
+  --surface-hover: #2f3634;
+  --surface-drawer: rgba(9, 15, 13, 0.6);
+  --surface-backdrop: rgba(9, 15, 13, 0.45);
+  --text: #dde4e0;
+  --text-secondary: #bbcac4;
+  --text-quiet: #86948e;
+  --text-muted: color-mix(in srgb, var(--text-quiet) 72%, var(--text-secondary));
+  --text-info: #a0d1c1;
+
+  /* Borders and accent */
+  --border-subtle: #3c4a45;
+  --border-divider: rgba(60, 74, 69, 0.6);
+  --border-control: color-mix(in srgb, var(--text-quiet) 78%, var(--border-subtle));
+  --border-button: var(--border-subtle);
+  --border-selected: rgba(85, 224, 193, 0.4);
+  --accent: #55e0c1;
+  --accent-tint: #1f4f43;
+  --accent-solid: #2ec4a6;
+  --accent-solid-hover: var(--accent);
+  --text-on-accent: #00382d;
+  --focus-color: var(--accent);
+
+  /* Status badges and messages */
+  --success: var(--accent);
+  --success-tint: var(--accent-tint);
+  --border-success: rgba(85, 224, 193, 0.3);
+  --warning: #ffbaa6;
+  --warning-tint: rgba(255, 145, 112, 0.12);
+  --border-warning: rgba(255, 186, 166, 0.3);
+  --danger: #ffb4ab;
+  --danger-tint: color-mix(in srgb, var(--danger) 7%, var(--surface-panel));
+  --danger-badge-tint: rgba(255, 84, 73, 0.18);
+  --border-danger: rgba(255, 180, 171, 0.55);
+
+  /* Chart series, axes and loading placeholders */
+  --chart-series: var(--accent-solid);
+  --chart-series-hover: var(--accent);
+  --chart-series-alert: var(--danger);
+  --chart-series-alert-hover: #ffdad6;
+  --chart-grid: var(--border-subtle);
+  --chart-axis: var(--text-quiet);
+  --skeleton: var(--surface-raised);
+  --skeleton-emphasis: var(--surface-hover);
+
+  /* Shared palette aliases. */
+  --brand-obsidian: var(--surface-canvas);
+  --brand-mint: var(--accent-solid);
+  --surface: var(--surface-base);
+  --surface-container-low: var(--surface-panel);
+  --surface-container: var(--surface-subtle);
+  --surface-container-high: var(--surface-raised);
+  --on-surface: var(--text);
+  --on-surface-variant: var(--text-secondary);
+  --outline: var(--text-quiet);
+  --outline-variant: var(--border-subtle);
+  --primary: var(--accent);
+  --on-primary: var(--text-on-accent);
+  --secondary-container: var(--accent-tint);
+  --error: var(--danger);
+  --primary-30: var(--border-success);
+  --primary-40: var(--border-selected);
 
   /* Radius */
   --radius-sm: 4px;
@@ -51,9 +86,7 @@
   --page-margin: 24px;
   --page-width: 1152px;
 
-  /* Layout rhythm: the spacing roles every page uses. Pick the role, not a
-     gutter step, so the same kind of gap is the same size everywhere
-     (frontend-design skill, "Spacing"). */
+  /* Shared spacing roles. */
   --space-paragraph: var(--gutter-sm);  /* between paragraphs, or a heading and its text, in one block */
   --space-block: var(--gutter-md);      /* between a text block and the table, chart or list it introduces */
   --space-panel: var(--gutter-lg);      /* between panels and page sections */
@@ -89,8 +122,7 @@
 
   /* Dashboard controls, popovers and scrollable result sets */
   --control-height: 40px;
-  --control-border: color-mix(in srgb, var(--outline) 78%, var(--outline-variant));
-  --focus-ring: 2px solid var(--primary);
+  --focus-ring: 2px solid var(--focus-color);
   --focus-offset: 2px;
   --menu-height: min(280px, 40dvh);
   --menu-width: 200px;
@@ -98,10 +130,50 @@
   --results-heading: 5rem; /* clearance for wrapped headers on keyboard scroll */
   --mono-table: 500 12px/18px var(--font-mono);
   --mono-kpi: 600 26px/34px var(--font-mono);
-  --muted-text: color-mix(in srgb, var(--outline) 72%, var(--on-surface-variant));
-  --error-tint: color-mix(in srgb, var(--error) 7%, var(--surface-container-low));
 
   /* Motion */
   --state-change: 120ms ease-out;
   --surface-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The dashboard opts into light through its theme attribute. */
+:root[data-dashboard-theme-key][data-theme="light"] {
+  color-scheme: light;
+
+  --surface-base: #f4f8f6;
+  --surface-canvas: #fcfefd;
+  --surface-panel: #ffffff;
+  --surface-subtle: #eff5f2;
+  --surface-raised: #e6eeeb;
+  --surface-hover: #dce8e3;
+  --surface-drawer: rgba(244, 248, 246, 0.9);
+  --surface-backdrop: rgba(23, 40, 33, 0.45);
+  --text: #172821;
+  --text-secondary: #354b42;
+  --text-quiet: #4f655b;
+  --text-info: #365b51;
+
+  --border-subtle: #c8d6cf;
+  --border-divider: #dbe5df;
+  --border-control: #677e72;
+  --border-button: var(--border-control);
+  --border-selected: #568678;
+  --accent: #006352;
+  --accent-tint: #d9eee6;
+  --accent-solid: #006b58;
+  --accent-solid-hover: #005547;
+  --text-on-accent: #ffffff;
+
+  --border-success: #74a293;
+  --warning: #8a391f;
+  --warning-tint: #fff0e6;
+  --border-warning: #bf8c72;
+  --danger: #a12a24;
+  --danger-badge-tint: #fae4e1;
+  --border-danger: #c7827d;
+
+  --chart-series-hover: var(--accent-solid-hover);
+  --chart-series-alert-hover: #791a16;
+  --skeleton: #d7e3dc;
+  --skeleton-emphasis: #cbdad1;
 }

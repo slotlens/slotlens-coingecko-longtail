@@ -13,8 +13,6 @@ import '@fontsource/commissioner/latin-600.css'
 import '@fontsource/red-hat-mono/latin-400.css'
 import '@fontsource/red-hat-mono/latin-500.css'
 import '@fontsource/red-hat-mono/latin-600.css'
-import './tokens.css'
-import './styles.css'
 
 // Fetch the live windows and download the app in parallel; the pages read
 // DASHBOARD and the wallet windows when they render, so the app only renders

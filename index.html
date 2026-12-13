@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-dashboard-theme-key="slotlens-theme" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SlotLens: Solana execution costs</title>
-    <meta name="theme-color" content="#090f0d" />
+    <meta name="theme-color" />
+    <script>
+      try {
+        const root = document.documentElement;
+        if (localStorage.getItem(root.dataset.dashboardThemeKey) === 'light') {
+          root.dataset.theme = 'light';
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="stylesheet" href="/src/tokens.css" />
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
     <div id="root"></div>
