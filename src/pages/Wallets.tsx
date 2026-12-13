@@ -91,16 +91,16 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
                       <th>Hour (UTC)</th>
                       <th className="r">Swaps</th>
                       <th className="r">
-                        <InfoLabel text="Measured">Swaps with a same-pool CoinGecko minute candle, outside single-fill minutes. The medians use these.</InfoLabel>
+                        <InfoLabel text="Measured">Swaps with a same-pool CoinGecko minute candle, outside single-fill minutes. The cost-vs-mid median uses these.</InfoLabel>
                       </th>
                       <th className="r">
                         <InfoLabel text="Median cost vs mid" title="Cost vs mid">{HELP.costVsMid}</InfoLabel>
                       </th>
                       <th className="r">
-                        <InfoLabel text="Median fee" title="Fee">{HELP.fee}</InfoLabel>
+                        <InfoLabel text="Median fee" title="Fee">{HELP.fee} The median is over the swaps whose fee was measured.</InfoLabel>
                       </th>
                       <th className="r">
-                        <InfoLabel text="Median total" title="Total">Cost vs mid plus the network fee, per swap, then the median.</InfoLabel>
+                        <InfoLabel text="Median total" title="Total">Cost vs mid plus the network fee, per swap, then the median, over the swaps that have both.</InfoLabel>
                       </th>
                     </tr>
                   </thead>
@@ -112,7 +112,7 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
                           <Int v={r.trades} />
                         </td>
                         <td className="r">
-                          <Int v={r.headline_trades} />
+                          <Int v={r.price_trades} />
                         </td>
                         <td className="r">
                           <Bps signed v={r.median_cost_mid_bps} />
