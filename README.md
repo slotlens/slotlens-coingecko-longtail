@@ -2,8 +2,10 @@
 
 SlotLens helps Solana long-tail traders and analysts explore execution costs, benchmark venues and understand wallet behavior using CoinGecko API and on-chain data.
 
-**{{HERO_NUMBER}}**
-<!-- Daniel: replace the placeholder with a headline number from the new snapshot. -->
+On {{SNAPSHOT_DATE}} (UTC), SlotLens measured **{{SWAPS}}** swaps across **{{POOLS}}** pools and **{{TOKENS}}** long-tail tokens against CoinGecko minute prices.
+<!-- Daniel: fill in the placeholders from the submission snapshot. -->
+
+The live dashboard reads the production API, which we plan to refresh with a new daily snapshot. Its numbers may differ slightly from the figures above by the time you look.
 
 Built for the CoinGecko API × Superteam Long Tail hackathon.
 
@@ -11,7 +13,7 @@ Built for the CoinGecko API × Superteam Long Tail hackathon.
 
 ## Setup
 
-Use Node.js 22.12 or later. The version comes from the Vite dependency; `package.json` does not declare a Node version.
+Use Node.js 22.12 or later.
 
 ```sh
 cp env.example .env
@@ -42,7 +44,7 @@ Run `npm run build` to produce the static frontend in `dist/`. Run `npm run prev
 
 ## How Solana is used
 
-SlotLens reads on-chain transactions through Solana RPC. It adds network fees, including priority fees, transaction outcomes, route details and wallet activity to the CoinGecko trade and price data. This makes it possible to inspect transaction details and failed wallet attempts alongside measured execution costs.
+SlotLens reads transactions through Solana RPC. RPC adds what CoinGecko trades don't carry: network fees (base and priority), slots and transaction outcomes. For the demo wallets, it also finds failed attempts, which still pay fees but never appear as trades. This lets you see fees and failures next to measured execution costs.
 
 ## Architecture
 
