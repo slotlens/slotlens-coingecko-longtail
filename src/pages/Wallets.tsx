@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { apiPath, get, type AttemptRow, type WalletCostRow } from '../api'
 import { bps, int, num, pct, usd } from '../format'
-import { go, useLoad } from '../hooks'
+import { go, hashHref, useLoad } from '../hooks'
 import { BarChart } from '../chart'
 import { Icon } from '../icons'
 import { Addr, ApiAttribution, Bps, HELP, InfoLabel, Int, Intro, Metric, Panel, SECTION, Status, Term } from '../ui'
@@ -131,8 +131,8 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
             )}
           </>
         )}
-        <a className="arrow-link" href={`#/trades?wallet=${wallet.address}`}>
-          This wallet's trades in the dashboard window <Icon name="arrow" />
+        <a className="arrow-link" href={hashHref('/trades', { wallet: wallet.address, from: String(wallet.window.from), to: String(wallet.window.to) })}>
+          This wallet's trades in its window <Icon name="arrow" />
         </a>
         {costs.data && costs.data.length > 0 && <ApiAttribution />}
       </Panel>
