@@ -595,7 +595,8 @@ export function CoinGeckoCredit() {
   return (
     <a className="cg-credit" href="https://www.coingecko.com/en/api?utm_source=slotlens&utm_medium=referral" target="_blank" rel="noreferrer noopener">
       <span>Data powered by</span>
-      <img src="/coingecko-lockup.svg" alt="CoinGecko" width={128} height={28} />
+      <img className="cg-dark" src="/coingecko-lockup.svg" alt="CoinGecko" width={128} height={28} />
+      <img className="cg-light" src="/coingecko-lockup-light.svg" alt="CoinGecko" width={128} height={28} />
     </a>
   )
 }

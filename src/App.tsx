@@ -1,9 +1,6 @@
-import { useLayoutEffect, useRef } from 'react'
-import { DASHBOARD } from './api'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { DASHBOARD, windowLabel } from './api'
 import { CoinGeckoCredit, ContactLinks, Info } from './ui'
-
-const WINDOW_NOTE =
-  'SlotLens is independently funded. To keep full-depth RPC data affordable, we analyze selected trading days rather than a live feed. Each day is processed end to end, so the numbers are complete for that day.'
 import { useHash } from './hooks'
 import { Icon, LogoMark } from './icons'
 import Methodology from './pages/Methodology'
@@ -11,6 +8,23 @@ import Tokens from './pages/Tokens'
 import Trades from './pages/Trades'
 import Venues from './pages/Venues'
 import Wallets from './pages/Wallets'
+
+const DAY = 86_400
+
+function snapshotLabel(from: number, to: number): string {
+  if (from % DAY !== 0 || to - from !== DAY) return windowLabel(from, to)
+  const d = new Date(from * 1000)
+  return `${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCDate()} UTC`
+}
+
+function SnapshotNote() {
+  return (
+    <>
+      A saved day of Solana swaps, not a live feed: {DASHBOARD.label}. The day is processed end to end, so the numbers are complete for it.
+      SlotLens is independently funded; analyzing one saved day at a time keeps full-depth RPC data affordable.
+    </>
+  )
+}
 
 // Two layers, Execution first: individual trades and wallets are what people
 // explore first (Trades is the landing tab); Market rolls them up per token
@@ -21,6 +35,33 @@ const NAV: { label?: string; items: { path: string; label: string }[] }[] = [
   { items: [{ path: '/methodology', label: 'Methodology' }] },
 ]
 const PATHS = NAV.flatMap((g) => g.items.map((i) => i.path))
+
+function ThemeToggle() {
+  const root = document.documentElement
+  const [light, setLight] = useState(() => root.dataset.theme === 'light')
+
+  useLayoutEffect(() => {
+    const color = getComputedStyle(root).getPropertyValue('--surface-canvas').trim()
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
+  }, [root, light])
+
+  function toggle() {
+    const theme = light ? 'dark' : 'light'
+    root.dataset.theme = theme
+    setLight(!light)
+    try {
+      localStorage.setItem(root.dataset.dashboardThemeKey!, theme)
+    } catch {
+      // The theme still changes when browser storage is unavailable.
+    }
+  }
+
+  return (
+    <button type="button" className="icon-btn theme-toggle" aria-label="Light theme" aria-pressed={light} onClick={toggle}>
+      <Icon name={light ? 'moon' : 'sun'} />
+    </button>
+  )
+}
 
 export default function App() {
   const [hashPath, params] = useHash()
@@ -77,6 +118,7 @@ export default function App() {
       <header ref={header} className="top">
         <div className="credit-bar">
           <div className="credit-bar-inner">
+            <ThemeToggle />
             <CoinGeckoCredit />
           </div>
         </div>
@@ -102,8 +144,8 @@ export default function App() {
           </nav>
           <div className="window">
             <Icon name="clock" size={15} />
-            {path === '/wallets' ? 'Window per wallet, see below' : DASHBOARD.label}
-            <Info title="Selected trading days">{WINDOW_NOTE}</Info>
+            {path === '/wallets' ? 'Window per wallet, see below' : `Snapshot · ${snapshotLabel(DASHBOARD.from, DASHBOARD.to)}`}
+            <Info title="Snapshot"><SnapshotNote /></Info>
           </div>
         </div>
       </header>

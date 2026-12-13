@@ -186,7 +186,7 @@ export default function Methodology({ params }: { params: URLSearchParams }) {
             <a href="https://www.geckoterminal.com">GeckoTerminal</a>. Transactions and fees: Solana RPC. Metrics computed by SlotLens.
           </p>
           <p>
-            We analyze selected trading days, each processed end to end. Full transactions are fetched from Solana RPC for each token's main pool; the
+            The dashboard is a snapshot: one full UTC day (00:00 to 00:00) of swaps, processed end to end and saved, not a live feed. Full transactions are fetched from Solana RPC for each token's main pool; the
             other comparison pools get a price cost but no network fee unless a swap also touched the main pool. When CoinGecko reports one swap under
             several trade ids, it is counted once.
           </p>
