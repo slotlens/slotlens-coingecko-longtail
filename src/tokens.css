@@ -1,0 +1,107 @@
+/* Design tokens from the Google Stitch design (tailwind.config in the Stitch
+   export, Dec 11). One place for every colour, radius, spacing step and type
+   style; styles.css only reads these variables. */
+:root {
+  color-scheme: dark;
+
+  /* Colours */
+  --brand-obsidian: #090f0d;
+  --brand-mint: #2ec4a6;
+  --primary: #55e0c1;
+  --on-primary: #00382d;
+  --primary-container: #2ec4a6;
+  --on-primary-container: #004c3e;
+  --secondary: #a0d1c1;
+  --secondary-container: #1f4f43;
+  --on-secondary-container: #8ebfb0;
+  --tertiary: #ffbaa6;
+  --tertiary-container: #ff9170;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --surface: #0e1513;
+  --surface-bright: #343b38;
+  --surface-container-lowest: #090f0d;
+  --surface-container-low: #161d1b;
+  --surface-container: #1a211f;
+  --surface-container-high: #252b29;
+  --surface-container-highest: #2f3634;
+  --on-surface: #dde4e0;
+  --on-surface-variant: #bbcac4;
+  --outline: #86948e;
+  --outline-variant: #3c4a45;
+  --primary-30: rgba(85, 224, 193, 0.3);
+  --primary-40: rgba(85, 224, 193, 0.4);
+  --outline-variant-60: rgba(60, 74, 69, 0.6);
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section: 40px;
+  --page-margin: 24px;
+  --page-width: 1152px;
+
+  /* Layout rhythm: the spacing roles every page uses. Pick the role, not a
+     gutter step, so the same kind of gap is the same size everywhere
+     (frontend-design skill, "Spacing"). */
+  --space-paragraph: var(--gutter-sm);  /* between paragraphs, or a heading and its text, in one block */
+  --space-block: var(--gutter-md);      /* between a text block and the table, chart or list it introduces */
+  --space-panel: var(--gutter-lg);      /* between panels and page sections */
+  --cell-pad-y: 10px;                   /* table cell padding */
+  --cell-pad-x: 12px;
+  --icon-gap: var(--gutter-xs);         /* between icons in one group (Solscan, GeckoTerminal) */
+  --icon-col-gap: var(--gutter-lg);     /* between a text column and its icon column */
+
+  /* Fonts (self-hosted through @fontsource, see main.tsx) */
+  --font-display: 'Red Hat Display', system-ui, sans-serif;
+  --font-body: 'Commissioner', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, monospace;
+
+  /* Type scale: size / line height, plus letter spacing and weight */
+  --display-lg: 700 40px/48px var(--font-display);
+  --display-lg-ls: -0.5px;
+  --display-lg-mobile: 700 30px/36px var(--font-display);
+  --headline-lg: 600 28px/34px var(--font-display);
+  --headline-md: 600 20px/28px var(--font-display);
+  --headline-md-ls: -0.2px;
+  --title-md: 600 16px/24px var(--font-body);
+  --body-md: 400 14px/22px var(--font-body);
+  --body-sm: 400 12px/18px var(--font-body);
+  --body-sm-ls: 0.1px;
+  --label-lg: 500 13px/18px var(--font-body);
+  --label-sm: 600 11px/16px var(--font-body);
+  --label-sm-ls: 0.6px;
+  --mono-lg: 600 32px/38px var(--font-mono);
+  --mono-lg-ls: -0.5px;
+  --mono-md: 500 13px/20px var(--font-mono);
+  --mono-sm: 400 11px/16px var(--font-mono);
+  --mono-sm-ls: 0.2px;
+
+  /* Dashboard controls, popovers and scrollable result sets */
+  --control-height: 40px;
+  --control-border: color-mix(in srgb, var(--outline) 78%, var(--outline-variant));
+  --focus-ring: 2px solid var(--primary);
+  --focus-offset: 2px;
+  --menu-height: min(280px, 40dvh);
+  --menu-width: 200px;
+  --results-height: min(680px, 65dvh);
+  --results-heading: 5rem; /* clearance for wrapped headers on keyboard scroll */
+  --mono-table: 500 12px/18px var(--font-mono);
+  --mono-kpi: 600 26px/34px var(--font-mono);
+  --muted-text: color-mix(in srgb, var(--outline) 72%, var(--on-surface-variant));
+  --error-tint: color-mix(in srgb, var(--error) 7%, var(--surface-container-low));
+
+  /* Motion */
+  --state-change: 120ms ease-out;
+  --surface-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
