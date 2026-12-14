@@ -673,6 +673,10 @@ export const GRADE_RULE: Record<ConfidenceGrade, string> = {
   D: 'Below the ranking threshold',
 }
 
+// Pools priced per side are left out of the evidence (methodology §6 item 1):
+// the bias of their mid is unknown. Shown with every grade rule.
+export const GRADE_PER_SIDE = "Swaps in a pool priced per side don't count as measured, and that pool doesn't count as a venue"
+
 // A link to one part of the Methodology page. The router owns the URL hash,
 // so the element id travels as ?at= and the page scrolls to it.
 export function methodologyHref(at?: string) {
@@ -746,7 +750,7 @@ export function gradeClass(grade: ConfidenceGrade) {
 export function Grade({ grade }: { grade: ConfidenceGrade | null | undefined }) {
   if (!grade) return <Missing why="No confidence grade for this row" />
   return (
-    <Tip title={`Data confidence ${grade}`} body={<>{GRADE_RULE[grade]}. {CONFIDENCE_LABEL}. Click for how it is graded.</>}>
+    <Tip title={`Data confidence ${grade}`} body={<>{GRADE_RULE[grade]}. {GRADE_PER_SIDE}. {CONFIDENCE_LABEL}. Click for how it is graded.</>}>
       <a className={gradeClass(grade)} href={methodologyHref(gradeId(grade))}>
         {grade}
       </a>

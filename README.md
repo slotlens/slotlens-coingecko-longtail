@@ -5,6 +5,8 @@ SlotLens helps Solana long-tail traders and analysts explore execution costs, be
 On {{SNAPSHOT_DATE}} (UTC), SlotLens measured **{{SWAPS}}** swaps across **{{POOLS}}** pools and **{{TOKENS}}** long-tail tokens against CoinGecko minute prices.
 <!-- Daniel: fill in the placeholders from the submission snapshot. -->
 
+The tokens are long-tail crypto and tokenized stocks outside CoinGecko's top 100, picked by their pool's 24-hour volume within set liquidity and volume bands, up to 10 per class. The Methodology page lists the exact filters.
+
 The live dashboard reads the production API, which we plan to refresh with a new daily snapshot. Its numbers may differ slightly from the figures above by the time you look.
 
 Built for the CoinGecko API × Superteam Long Tail hackathon.
