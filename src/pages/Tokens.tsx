@@ -288,7 +288,7 @@ function TokenRow({ t, rank }: { t: TokenView; rank: number }) {
         ) : (
           <Tip focusable title="Cost vs mid" body={
             <>
-              <span className="tip-para">Median over {int(t.headline_trades)} measured swaps.</span>
+              <span className="tip-para">Median over {int(t.price_trades)} measured swaps.</span>
               {allPerSide && <span className="tip-para">{HELP.allPoolsPerSide}</span>}
             </>
           }>

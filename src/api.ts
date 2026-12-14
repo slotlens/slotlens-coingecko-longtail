@@ -75,7 +75,9 @@ export interface MintRow extends TokenMetadata {
   pools: Num
   trades: Num
   measured: Num
-  headline_trades: Num
+  price_trades: Num // swaps the cost-vs-mid median is taken over
+  fee_trades: Num // swaps the fee median is taken over
+  headline_trades: Num // swaps the total median is taken over
   median_cost_mid_bps: Num
   median_total_mid_bps: Num
   median_fee_bps: Num
@@ -191,7 +193,9 @@ export interface WalletCostRow {
   hour: string
   trades: Num
   measured: Num
-  headline_trades: Num
+  price_trades: Num // swaps the cost-vs-mid median is taken over
+  fee_trades: Num // swaps the fee median is taken over
+  headline_trades: Num // swaps the total median is taken over
   median_cost_mid_bps: Num
   median_total_mid_bps: Num
   median_fee_bps: Num
