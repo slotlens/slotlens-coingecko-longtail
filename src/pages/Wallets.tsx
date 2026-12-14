@@ -29,6 +29,10 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
           Two public demo wallets: what their swaps cost against the CoinGecko <Term id="mid">minute mid</Term> each hour, and how many of their transactions failed while still
           paying fees. We describe on-chain activity only, not who runs them.
         </p>
+        <p>
+          The multi-venue trader swaps across many DEXs, and most of its transactions fail. The high-volume wallet sends far more transactions, most of
+          which land without a swap, so few of them show up as trades.
+        </p>
         <p>On our roadmap: look up any wallet by address or connect your own, and follow its execution costs live and over time.</p>
         <div className="pills" role="group" aria-label="Demo wallet">
           {DEMO_WALLETS.map((w) => (

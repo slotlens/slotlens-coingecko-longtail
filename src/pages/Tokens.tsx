@@ -78,9 +78,9 @@ export default function Tokens() {
 
   const summary = useLoad('summary', (signal) => get<Summary>(apiPath('summary', W), signal))
 
-  const busiest = DEMO_WALLETS[0]
-  const attempts = useLoad('attempts-' + busiest.address, (signal) =>
-    get<AttemptRow[]>(apiPath(`wallets/${busiest.address}/attempts`, { from: busiest.window.from, to: busiest.window.to, limit: 500 }), signal),
+  const featured = DEMO_WALLETS[0]
+  const attempts = useLoad('attempts-' + featured.address, (signal) =>
+    get<AttemptRow[]>(apiPath(`wallets/${featured.address}/attempts`, { from: featured.window.from, to: featured.window.to, limit: 500 }), signal),
   )
 
   const tokens = state.data?.tokens ?? []
@@ -148,10 +148,10 @@ export default function Tokens() {
           <div className="kpi-sub">range of per-token medians</div>
         </div>
         <div className="kpi">
-          <div className="kpi-label">Failed attempts, busiest wallet</div>
+          <div className="kpi-label">Failed attempts, {featured.role.toLowerCase()}</div>
           <div className="kpi-value alert"><Metric loading={attempts.loading}>{attempts.data && (signed > 0 ? pct(failed, signed) : <Missing />)}</Metric></div>
           <div className="kpi-sub">
-            {attempts.data ? `${int(failed)} of ${int(signed)} attempts · ${busiest.window.label}` : <Status loading={false} error={attempts.error} />}
+            {attempts.data ? `${int(failed)} of ${int(signed)} attempts · ${featured.window.label}` : <Status loading={false} error={attempts.error} />}
           </div>
         </div>
       </div>

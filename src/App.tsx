@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { DASHBOARD, windowLabel } from './api'
+import { DASHBOARD, durationLabel, windowLabel } from './api'
 import { CoinGeckoCredit, ContactLinks, Info } from './ui'
 import { useHash } from './hooks'
 import { Icon, LogoMark } from './icons'
@@ -11,10 +11,12 @@ import Wallets from './pages/Wallets'
 
 const DAY = 86_400
 
+// The header pill: "Dec 12 UTC · 24h" when the window is exactly one UTC day
+// (00:00 to 00:00, the daily snapshot), else the full windowLabel.
 function snapshotLabel(from: number, to: number): string {
   if (from % DAY !== 0 || to - from !== DAY) return windowLabel(from, to)
   const d = new Date(from * 1000)
-  return `${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCDate()} UTC`
+  return `${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCDate()} UTC · ${durationLabel(from, to)}`
 }
 
 function SnapshotNote() {

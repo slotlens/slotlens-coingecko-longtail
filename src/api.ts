@@ -22,8 +22,12 @@ export function windowLabel(from: number, to: number): string {
     const hm = d.toISOString().slice(11, 16)
     return `${month} ${d.getUTCDate()} ${hm}`
   }
-  const hours = Math.round((to - from) / 3600)
-  return `${fmt(from)} to ${fmt(to)} UTC · ${hours}\u00a0h`
+  return `${fmt(from)} to ${fmt(to)} UTC · ${durationLabel(from, to)}`
+}
+
+// A window's length in whole hours, e.g. "24h". Shared by every window label.
+export function durationLabel(from: number, to: number): string {
+  return `${Math.round((to - from) / 3600)}h`
 }
 
 export interface Span {
