@@ -695,6 +695,7 @@ export const SECTION = {
   confidence: 'data-confidence',
   sources: 'sources',
   issuers: 'issuers',
+  selection: 'pool-selection',
   glossary: 'glossary',
 } as const
 

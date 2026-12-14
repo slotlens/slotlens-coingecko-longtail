@@ -2,7 +2,7 @@ import { DASHBOARD, apiPath, get, getAll, type AttemptRow, type CoverageRow, typ
 import { CLASS_LABEL, flag, int, num, pct } from '../format'
 import { useState } from 'react'
 import { useLoad } from '../hooks'
-import { ApiAttribution, Badge, Bps, ConfidenceLabel, Grade, HELP, Hero, InfoLabel, Int, Intro, Metric, Missing, Panel, RefTip, SECTION, Segmented, Status, Term, Tip, Token } from '../ui'
+import { ApiAttribution, Badge, Bps, ConfidenceLabel, Grade, HELP, Hero, InfoLabel, Int, Intro, Metric, methodologyHref, Missing, Panel, RefTip, SECTION, Segmented, Status, Term, Tip, Token } from '../ui'
 import { DEMO_WALLETS } from '../wallets'
 
 
@@ -107,7 +107,8 @@ export default function Tokens() {
         pitch={
           <>
             What did Solana swaps in long-tail tokens really cost? We measure {state.data ? `${tokens.length} ` : ''}tokens outside the top 100,
-            crypto and tokenized stocks picked by their pool's daily volume within set liquidity and volume bands, swap by swap, against CoinGecko's
+            crypto and tokenized stocks picked by their pool's daily volume within set{' '}
+            <a href={methodologyHref(SECTION.selection)}>liquidity and volume bands</a>, swap by swap, against CoinGecko's
             price in the same minute.
           </>
         }
