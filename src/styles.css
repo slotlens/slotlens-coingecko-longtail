@@ -211,15 +211,15 @@ input:focus, .combo-select[aria-expanded="true"], .picker-trigger:has([aria-expa
 }
 .combo { position: relative; }
 .combo input { padding-right: var(--control-height); font: var(--body-md); }
-.combo-select, .combo-toggle { display: flex; align-items: center; cursor: pointer; }
+.combo-select, .combo-clear { display: flex; align-items: center; cursor: pointer; }
 .combo-select { justify-content: space-between; gap: var(--icon-gap); }
-.combo-toggle {
+.combo-clear {
   position: absolute; inset: 0 0 0 auto; width: var(--control-height); justify-content: center;
   padding: 0; background: none; border: none; color: inherit;
 }
 .combo .icon, .picker-trigger > .icon { color: var(--text-muted); }
 .combo:focus-within .icon, .combo:hover .icon, .picker-trigger:has([aria-expanded="true"]) > .icon { color: var(--accent); }
-.combo:has([aria-expanded="true"]) button > .icon, .picker-trigger:has([aria-expanded="true"]) > .icon { transform: rotate(180deg); }
+.combo-select[aria-expanded="true"] > .icon, .picker-trigger:has([aria-expanded="true"]) > .icon { transform: rotate(180deg); }
 .options {
   position: absolute; z-index: 25; left: 0; top: 100%; min-width: 100%; width: max-content;
   max-width: 75vw; max-height: min(var(--menu-height), calc(var(--menu-room) - var(--space-block))); overflow: auto; scroll-padding: var(--icon-gap); overscroll-behavior: contain;
