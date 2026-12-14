@@ -192,15 +192,26 @@ export default function Methodology({ params }: { params: URLSearchParams }) {
             other comparison pools get a price cost but no network fee unless a swap also touched the main pool. When CoinGecko reports one swap under
             several trade ids, it is counted once.
           </p>
+          <div id={SECTION.selection} className={at === SECTION.selection ? 'subsection target' : 'subsection'}>
+          <h3>Which tokens and pools we measure</h3>
           <p>
             Tokens come in two classes, long-tail crypto and tokenized stocks. For each class we take up to 10 pools against SOL or USDC, one per
-            token, ranked by 24-hour volume when the snapshot is collected. Only pools with $50k to $5M of liquidity, $100k to $5M of daily volume, a
-            fully diluted value of at most $500M, at least 3 days of age and a good GeckoTerminal score qualify (tokenized stocks: $10k liquidity and
-            volume floors, no value cap and no score check). The volume cap leaves the very busiest pools out, so these are not the most-traded
-            long-tail tokens. Each measured token is checked to be outside CoinGecko's top 100 by market cap. We stop at the floors on purpose: in very thin or
-            brand-new pools one trade can move the price a long way within a minute, so the <Term id="mid">mid</Term> stops being a fair reference.
-            Going further down the tail would give more numbers, but less trustworthy ones.
+            token, ranked by 24-hour volume when the snapshot is collected. A pool qualifies only inside these bands:
           </p>
+          <ul>
+            <li>Liquidity: $50k to $5M (tokenized stocks: $10k to $5M).</li>
+            <li>Daily volume: $100k to $5M (tokenized stocks: $10k to $5M).</li>
+            <li>Fully diluted value: at most $500M (no cap for tokenized stocks, where it reflects only the tokenized supply).</li>
+            <li>Age: at least 3 days.</li>
+            <li>A good GeckoTerminal score (not required for tokenized stocks, whose new issuers often lack one).</li>
+          </ul>
+          <p>
+            The volume cap leaves the very busiest pools out, so these are not the most-traded long-tail tokens. Each measured token is checked to be
+            outside CoinGecko's top 100 by market cap. We stop at the floors on purpose: in very thin or brand-new pools one trade can move the price
+            a long way within a minute, so the <Term id="mid">mid</Term> stops being a fair reference. Going further down the tail would give more
+            numbers, but less trustworthy ones.
+          </p>
+          </div>
         </Section>
         <Section id={SECTION.glossary} title="Glossary">
           <dl className="glossary">
