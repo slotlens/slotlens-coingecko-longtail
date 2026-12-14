@@ -48,6 +48,14 @@ export function FilterCombo({ name, value, options, onChange, placeholder }: Pro
       setOpen(true)
     }
   }
+  // Empties the free-text field in one click and leaves the full list open,
+  // as a click anywhere else in the field would.
+  function clear() {
+    onChange('')
+    setActive(-1)
+    setOpen(true)
+    input.current?.focus()
+  }
   function choose(option: Option) {
     onChange(option.value)
     close()
@@ -110,10 +118,12 @@ export function FilterCombo({ name, value, options, onChange, placeholder }: Pro
               setActive(-1)
               setOpen(true)
             }} />
-          <button type="button" className="combo-toggle" tabIndex={-1} aria-label={expanded ? 'Hide suggestions' : 'Show suggestions'}
-            onMouseDown={e => e.preventDefault()} onClick={() => { input.current?.focus(); toggle() }}>
-            <Icon name="chevronDown" />
-          </button>
+          {value && (
+            <button type="button" className="combo-clear" tabIndex={-1} aria-label="Clear"
+              onMouseDown={e => e.preventDefault()} onClick={clear}>
+              <Icon name="close" />
+            </button>
+          )}
         </>
       ) : (
         <button {...field} type="button" className="combo-select" onClick={toggle}>
