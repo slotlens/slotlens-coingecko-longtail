@@ -4,23 +4,26 @@ import { validSpan, windowLabel, type Span, type Window } from './api'
 // collected over their own windows, not the dashboard window, so each wallet
 // carries its own. applyWalletWindows replaces the windows below with the span
 // stored for each wallet (GET /api/v1/window) before the app renders; the
-// values here are the Dec 1–6 collection, kept only as a fallback.
+// values here are the Dec 13 snapshot day, kept only as a fallback.
 export interface DemoWallet {
   address: string
   role: string
   window: Window
 }
 
+const SNAPSHOT_DAY: Window = { from: 1797120000, to: 1797206400, label: windowLabel(1797120000, 1797206400) }
+
+// The first wallet is the default on Wallets and the one Tokens summarizes.
 export const DEMO_WALLETS: DemoWallet[] = [
   {
-    address: '9nXDunV8eNvYSVys7JSBkm2hz9Q79Q3EYeko19srVeMC',
-    role: 'Busiest wallet',
-    window: { from: 1796436180, to: 1796596860, label: 'Dec 5 02:03 to Dec 6 22:41 UTC' },
+    address: '8aYuDgUbrn8giS2LPbYZp4YfcGbYhx9nNMqhfnrMc1Tu',
+    role: 'Multi-venue trader',
+    window: { ...SNAPSHOT_DAY },
   },
   {
-    address: '8oArkPfAWpEGkc96QsgYweM2x4i6qzHkpFgioGNr5r9B',
-    role: 'Smaller wallet',
-    window: { from: 1796157660, to: 1796596860, label: 'Dec 1 20:41 to Dec 6 22:41 UTC' },
+    address: 'BACKsEEY2z3fMk33h7jtEDnVdE3gsqAnP8U1QQsYoTki',
+    role: 'High-volume wallet',
+    window: { ...SNAPSHOT_DAY },
   },
 ]
 
