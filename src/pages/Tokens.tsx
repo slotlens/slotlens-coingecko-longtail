@@ -106,8 +106,9 @@ export default function Tokens() {
         eyebrow="Long-tail execution"
         pitch={
           <>
-            What did Solana swaps in long-tail tokens really cost? We measure the {state.data ? `${tokens.length} ` : ''}most-traded tokens outside the
-            top 100, swap by swap, against CoinGecko's price in the same minute.
+            What did Solana swaps in long-tail tokens really cost? We measure {state.data ? `${tokens.length} ` : ''}tokens outside the top 100,
+            crypto and tokenized stocks picked by their pool's daily volume within set liquidity and volume bands, swap by swap, against CoinGecko's
+            price in the same minute.
           </>
         }
         title="How Solana swaps executed against CoinGecko prices"

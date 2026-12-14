@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { GLOSSARY, GRADE_RULE, gradeClass, gradeId, GRADES, Intro, methodologyHref, MIN_TRADES, MIN_VENUES, SECTION, Term, termId, type TermId } from '../ui'
+import { GLOSSARY, GRADE_PER_SIDE, GRADE_RULE, gradeClass, gradeId, GRADES, Intro, methodologyHref, MIN_TRADES, MIN_VENUES, SECTION, Term, termId, type TermId } from '../ui'
 
 // One section per dashboard tab, between the shared basics and the shared
 // data confidence and sources. The info tips on each tab say what a column
@@ -168,7 +168,8 @@ export default function Methodology({ params }: { params: URLSearchParams }) {
           <p>
             Used on Tokens and Venues. It rates how much evidence is behind a number, not the token or venue itself. A measured swap has a shared-reference
             cost and is outside a single-fill minute; coverage is measured swaps over all swaps in the window. Venues are the token's pools with{' '}
-            {MIN_TRADES}+ measured swaps. A token is graded on all its swaps, a venue on its pool's swaps across both sides and all sizes.
+            {MIN_TRADES}+ measured swaps. A token is graded on all its swaps, a venue on its pool's swaps across both sides and all sizes.{' '}
+            {GRADE_PER_SIDE}: in such a pool a minute's high and low can both come from trades in one direction, so the mid's bias is unknown.
           </p>
           <ul className="grades">
             {GRADES.map((g) => (
@@ -191,8 +192,11 @@ export default function Methodology({ params }: { params: URLSearchParams }) {
             several trade ids, it is counted once.
           </p>
           <p>
-            Each token enters through its busiest pool against SOL or USDC, and only pools with $50k to $5M of liquidity, $100k to $5M of daily volume,
-            at least 3 days of age and a good GeckoTerminal score qualify (tokenized stocks use lower floors). We stop there on purpose: in very thin or
+            Tokens come in two classes, long-tail crypto and tokenized stocks. For each class we take up to 10 pools against SOL or USDC, one per
+            token, ranked by 24-hour volume when the snapshot is collected. Only pools with $50k to $5M of liquidity, $100k to $5M of daily volume, a
+            fully diluted value of at most $500M, at least 3 days of age and a good GeckoTerminal score qualify (tokenized stocks: $10k liquidity and
+            volume floors, no value cap and no score check). The volume cap leaves the very busiest pools out, so these are not the most-traded
+            long-tail tokens. Each measured token is checked to be outside CoinGecko's top 100 by market cap. We stop at the floors on purpose: in very thin or
             brand-new pools one trade can move the price a long way within a minute, so the <Term id="mid">mid</Term> stops being a fair reference.
             Going further down the tail would give more numbers, but less trustworthy ones.
           </p>
