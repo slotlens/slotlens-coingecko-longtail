@@ -83,6 +83,12 @@ export function FilterCombo({ name, value, options, onChange, placeholder }: Pro
     } else if (expanded && matches[active] && (key === 'Enter' || key === ' ')) {
       event.preventDefault()
       choose(matches[active])
+    } else if (editable && key === 'Tab' && !event.shiftKey && query && matches.length && selected < 0) {
+      // Tab completes the typed text to the highlighted suggestion, else the
+      // first one ("pump" -> "pumpswap"), and keeps focus here; once the
+      // value is a full option, Tab moves on as usual.
+      event.preventDefault()
+      choose(matches[active] ?? matches[0])
     } else if (editable && key === 'Enter') {
       close()
     } else if (!editable && key.length === 1 && key !== ' ') {
