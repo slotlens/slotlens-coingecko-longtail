@@ -55,9 +55,14 @@ export function cleanInput(raw: string, kind: 'name' | 'address'): string | unde
   return v || undefined
 }
 
-export function go(path: string, params?: Record<string, string | undefined>) {
+// hashHref builds an in-app link ("#/trades?wallet=…"), dropping empty params.
+export function hashHref(path: string, params?: Record<string, string | undefined>): string {
   const q = new URLSearchParams()
   for (const [k, v] of Object.entries(params ?? {})) if (v) q.set(k, v)
   const s = q.toString()
-  window.location.hash = path + (s ? `?${s}` : '')
+  return '#' + path + (s ? `?${s}` : '')
+}
+
+export function go(path: string, params?: Record<string, string | undefined>) {
+  window.location.hash = hashHref(path, params)
 }

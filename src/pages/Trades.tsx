@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { ApiError, DASHBOARD, apiPath, get, getAll, type Candle, type CoverageRow, type Num, type TradeRow } from '../api'
+import { ApiError, DASHBOARD, apiPath, get, getAll, linkedWindow, type Candle, type CoverageRow, type Num, type TradeRow, type Window } from '../api'
 import { CLASS_LABEL, MISSING, bps, bpsPct, bpsUsd, flag, int, num, short, usd, usdPrice, utc } from '../format'
-import { cleanInput, go, useLoad } from '../hooks'
+import { cleanInput, go, hashHref, useLoad } from '../hooks'
 import { FilterCombo } from '../FilterCombo'
 import { Icon } from '../icons'
 import { Addr, Badge, Bps, ApiAttribution, Drawer, feeMissing, HELP, InfoLabel, Intro, IssuerStatus, Missing, Panel, PerSideBadge, PoolLinks, SECTION, Sep, SolscanLink, Status, Term, Tip, Token } from '../ui'
@@ -24,13 +24,18 @@ export default function Trades({ params }: { params: URLSearchParams }) {
   for (const f of FILTERS) filters[f] = params.get(f) ?? undefined
   const offset = Math.max(0, Number(params.get('offset') ?? 0) || 0)
   const selected = params.get('id') ?? ''
-  const q = { from: DASHBOARD.from, to: DASHBOARD.to, ...filters, limit: PAGE, offset }
+  // A link can carry its own window, such as a demo wallet's collection window
+  // (Wallets page); every filter, page and detail change keeps it.
+  const win = linkedWindow(params)
+  const own = win.from !== DASHBOARD.from || win.to !== DASHBOARD.to
+  const span = own ? { from: String(win.from), to: String(win.to) } : {}
+  const q = { from: win.from, to: win.to, ...filters, limit: PAGE, offset }
   const url = apiPath('trades', q)
   const state = useLoad(url, (signal) => get<TradeRow[]>(url, signal))
   // useLoad retains the last response while the new filters or page load.
   const trades = state.loading ? null : state.data
   const nav = (patch: Record<string, string | undefined>) =>
-    go('/trades', { ...filters, offset: String(offset), id: selected, ...patch })
+    go('/trades', { ...span, ...filters, offset: String(offset), id: selected, ...patch })
   const closeDetail = () => nav({ id: undefined })
 
   return (
@@ -41,9 +46,16 @@ export default function Trades({ params }: { params: URLSearchParams }) {
         title="Trades"
         methodology={SECTION.trades}
       >
-        <p>Every measured swap leg in the window ({DASHBOARD.label}), newest first. Open a row for its prices, fees and transaction.</p>
+        {own ? (
+          <p>
+            Every measured swap leg from {win.label}, the period this link asked for rather than the dashboard window, newest first. Open a row for
+            its prices, fees and transaction. <a href={hashHref('/trades', filters)}>Show the dashboard window</a>
+          </p>
+        ) : (
+          <p>Every measured swap leg in the window ({DASHBOARD.label}), newest first. Open a row for its prices, fees and transaction.</p>
+        )}
       </Intro>
-      <FilterBar filters={filters} onApply={(f) => go('/trades', { ...f })} />
+      <FilterBar filters={filters} onApply={(f) => go('/trades', { ...span, ...f })} />
       <>
         <Panel id="trades" title="Swap legs" api={[url]} computed
           note={<>Each row is one <Term id="leg">swap leg</Term>, meaning one trade in one pool. Most transactions are a single leg. Some hold several. A trading app or aggregator (such as Jupiter) may split one order across pools to get a better price, or route it through a middle token, for example ANT → SOL → USDC. Many unrelated swaps can also land in the same pool within the same slot, from different traders, bots and arbitrage. Each of those is its own transaction and its own row.</>}>
@@ -133,7 +145,7 @@ export default function Trades({ params }: { params: URLSearchParams }) {
         </Panel>
         {selected && (
           <Drawer label="Trade detail" onClose={closeDetail}>
-            <TradeDetail id={selected} onClose={closeDetail} />
+            <TradeDetail id={selected} win={win} onClose={closeDetail} />
           </Drawer>
         )}
       </>
@@ -306,9 +318,9 @@ function Row({ k, children, links }: { k: React.ReactNode; children: React.React
   )
 }
 
-function TradeDetail({ id, onClose }: { id: string; onClose: () => void }) {
+function TradeDetail({ id, win, onClose }: { id: string; win: Window; onClose: () => void }) {
   // The window sets the period the pool's priced-per-side flag covers.
-  const url = apiPath(`trades/${encodeURIComponent(id)}`, { from: DASHBOARD.from, to: DASHBOARD.to })
+  const url = apiPath(`trades/${encodeURIComponent(id)}`, { from: win.from, to: win.to })
   const s = useLoad(url, (signal) => get<TradeRow>(url, signal))
   const [candle, setCandle] = useState<{ data?: Candle; error?: string; loading?: boolean }>({})
   const t = s.loading ? null : s.data

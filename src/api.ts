@@ -35,6 +35,15 @@ export function validSpan(s: Span | undefined): s is Span {
   return !!s && Number.isInteger(s.from) && Number.isInteger(s.to) && s.to > s.from
 }
 
+// The window a page was linked with (?from=…&to=…, unix seconds), such as a
+// demo wallet's own collection window, or the dashboard window when the link
+// carries none or an invalid one.
+export function linkedWindow(params: URLSearchParams): Window {
+  const s = { from: Number(params.get('from')), to: Number(params.get('to')) }
+  if (!params.has('from') || !params.has('to') || !validSpan(s)) return DASHBOARD
+  return { ...s, label: windowLabel(s.from, s.to) }
+}
+
 // Loads the live windows and applies the dashboard one. Returns each demo
 // wallet's stored span (see wallets.ts), or {} when the route is unavailable.
 export async function loadDashboardWindow(): Promise<Record<string, Span>> {
@@ -75,7 +84,9 @@ export interface MintRow extends TokenMetadata {
   pools: Num
   trades: Num
   measured: Num
-  headline_trades: Num
+  price_trades: Num // swaps the cost-vs-mid median is taken over
+  fee_trades: Num // swaps the fee median is taken over
+  headline_trades: Num // swaps the total median is taken over
   median_cost_mid_bps: Num
   median_total_mid_bps: Num
   median_fee_bps: Num
@@ -191,7 +202,9 @@ export interface WalletCostRow {
   hour: string
   trades: Num
   measured: Num
-  headline_trades: Num
+  price_trades: Num // swaps the cost-vs-mid median is taken over
+  fee_trades: Num // swaps the fee median is taken over
+  headline_trades: Num // swaps the total median is taken over
   median_cost_mid_bps: Num
   median_total_mid_bps: Num
   median_fee_bps: Num
