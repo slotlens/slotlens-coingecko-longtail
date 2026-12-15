@@ -2,11 +2,9 @@
 
 SlotLens helps Solana long-tail traders and analysts explore execution costs, benchmark venues and understand wallet behavior using CoinGecko API and on-chain data.
 
-On **December 12, 2026 (UTC)**, SlotLens tracked **344,083 swaps** across **130 pools** and **20 long-tail tokens**. Of those, **328,774 swaps** across **57 pools** qualified for comparison against CoinGecko minute prices.
+The live dashboard shows the latest published full UTC day. Check the snapshot label in the app for the date. The wallets show their own collection windows.
 
 The tokens are long-tail crypto and tokenized stocks outside CoinGecko's top 100, picked by their pool's 24-hour volume within set liquidity and volume bands, up to 10 per class. The Methodology page lists the exact filters.
-
-The live dashboard reads the production API, which we plan to refresh with a new daily snapshot. Its numbers may differ slightly from the figures above by the time you look.
 
 Built for the CoinGecko API × Superteam Long Tail hackathon.
 
@@ -39,6 +37,8 @@ To check the production build, stop the dev server with Ctrl+C, run `npm run bui
 | Methodology | Read how SlotLens measures price deviations, network fees, confidence and coverage. |
 
 ## Dec 12 snapshot screenshots
+
+The hackathon snapshot covers **December 12, 2026 (UTC)**. SlotLens tracked **344,083 swaps** across **130 pools** and **20 long-tail tokens**. Of those, **328,774 swaps** across **57 pools** qualified for comparison against CoinGecko minute prices.
 
 **Tokens** · Swap costs and reference coverage by token. SlotLens computed the measured gaps below from CoinGecko minute prices. The venue count varies by minute. A swap contributes to a gap only when another venue has a usable reference.
 
