@@ -2,8 +2,7 @@
 
 SlotLens helps Solana long-tail traders and analysts explore execution costs, benchmark venues and understand wallet behavior using CoinGecko API and on-chain data.
 
-On {{SNAPSHOT_DATE}} (UTC), SlotLens measured **{{SWAPS}}** swaps across **{{POOLS}}** pools and **{{TOKENS}}** long-tail tokens against CoinGecko minute prices.
-<!-- Daniel: fill in the placeholders from the submission snapshot. -->
+On **December 12, 2026 (UTC)**, SlotLens tracked **344,083 swaps** across **130 pools** and **20 long-tail tokens**. Of those, **328,774 swaps** across **57 pools** qualified for comparison against CoinGecko minute prices.
 
 The tokens are long-tail crypto and tokenized stocks outside CoinGecko's top 100, picked by their pool's 24-hour volume within set liquidity and volume bands, up to 10 per class. The Methodology page lists the exact filters.
 
@@ -36,6 +35,20 @@ Run `npm run build` to produce the static frontend in `dist/`. Run `npm run prev
 | Tokens | Compare token-level execution costs, reference coverage and confidence grades. |
 | Venues | Compare historical execution costs across venues for the same token, side and size. |
 | Methodology | Read how SlotLens measures price deviations, network fees, confidence and coverage. |
+
+## Dec 12 snapshot screenshots
+
+**Tokens** · Swap costs and reference coverage by token.
+
+![Tokens dashboard showing the Dec 12 snapshot totals, median execution cost and token coverage](docs/screenshots/tokens.jpg)
+
+**Venues** · Pool rankings for ANT sells under $100.
+
+![Venues dashboard comparing three pools for ANT sells under $100](docs/screenshots/venues.jpg)
+
+**Wallets** · Hourly swap costs and recorded failures for the multi-venue trader.
+
+![Wallets dashboard showing hourly swap costs, a 5.1% recorded failure rate and fees on failed attempts](docs/screenshots/wallets.jpg)
 
 ## How CoinGecko API is used
 
