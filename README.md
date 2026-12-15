@@ -14,17 +14,19 @@ Built for the CoinGecko API × Superteam Long Tail hackathon.
 
 ## Setup
 
-Use Node.js 22.12 or later.
+Use Node.js 22.12 or later with npm. npm installs its dependencies in the checkout, so no virtualenv or global npm packages are needed.
 
 ```sh
+git clone https://github.com/slotlens/slotlens-coingecko-longtail.git
+cd slotlens-coingecko-longtail
 cp env.example .env
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL Vite prints, usually [http://127.0.0.1:5173](http://127.0.0.1:5173). The `env.example` file contains only `VITE_API_BASE_URL`, which points to the public SlotLens API. Vite forwards `/api/v1` requests to that API.
+Open the local URL Vite prints. The default is `http://127.0.0.1:5173`, and Vite picks another port if that one is in use. Trades opens first. The example configuration points to the public SlotLens API, and Vite forwards `/api/v1` requests there. You need an internet connection to load the snapshot. No API key or local database is required.
 
-Run `npm run build` to produce the static frontend in `dist/`. Run `npm run preview` to preview that build with the same API proxy. When serving the static build separately, route `/api/v1` on the frontend origin to the public SlotLens API.
+To check the production build, stop the dev server with Ctrl+C, run `npm run build` to create `dist/`, then run `npm run preview` and open its printed URL. Preview uses the same API proxy. When serving the static build separately, route `/api/v1` on the frontend origin to the public SlotLens API.
 
 ## Pages
 
