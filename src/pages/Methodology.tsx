@@ -152,9 +152,7 @@ export default function Methodology({ params }: { params: URLSearchParams }) {
 
         <Section id={SECTION.wallets} title="Wallets">
           <p>
-            Wallets follows two public demo wallets over their own collection windows: what their swaps cost each hour, and how many of their transactions
-            failed. One swaps across many venues; the other sends far more transactions, most of which land without a swap. We describe on-chain activity
-            only, not who runs them.
+            Wallets follows two public demo wallets over their collection windows, showing hourly swap costs and the fees on failed attempts.
           </p>
           <ul>
             <li>The hourly total is each swap's cost against the mid plus its network fee, then the median.</li>

@@ -26,12 +26,11 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
     <>
       <Intro eyebrow="On-chain activity" title="Wallet execution" methodology={SECTION.wallets}>
         <p>
-          Two public demo wallets: what their swaps cost against the CoinGecko <Term id="mid">minute mid</Term> each hour, and how many of their transactions failed while still
-          paying fees. We describe on-chain activity only, not who runs them.
+          Compare hourly swap costs against the CoinGecko <Term id="mid">minute mid</Term> and see what each wallet paid in fees on failed attempts.
         </p>
         <p>
-          The multi-venue trader swaps across many DEXs, and most of its transactions fail. The high-volume wallet sends far more transactions, most of
-          which land without a swap, so few of them show up as trades.
+          On Dec 12 UTC, the multi-venue trader had a median swap size of $201, with price references for 38% of swaps across 16 pools on four DEXes.
+          The higher-failure trader had a median swap size of $150, with price references for 44% of swaps across six pools on four DEXes.
         </p>
         <p>On our roadmap: look up any wallet by address or connect your own, and follow its execution costs live and over time.</p>
         <div className="pills" role="group" aria-label="Demo wallet">
@@ -52,9 +51,9 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
           <div className="kpi-sub">{wallet.window.label}</div>
         </div>
         <div className="kpi">
-          <div className="kpi-label">Failed attempts</div>
+          <div className="kpi-label">Recorded failure rate</div>
           <div className="kpi-value alert"><Metric loading={att.loading}>{att.data && pct(failed, signed)}</Metric></div>
-          <div className="kpi-sub">{!att.loading && att.data ? `${int(failed)} of ${int(signed)} signed transactions` : ''}</div>
+          <div className="kpi-sub">{!att.loading && att.data ? `${int(failed)} of ${int(signed)} recorded attempts` : ''}</div>
         </div>
         <div className="kpi">
           <div className="kpi-label">Fees on failed attempts</div>
@@ -69,6 +68,7 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
         note={
           <>
             <Term id="median">Median</Term> cost vs the same pool's <Term id="mid">mid</Term>, <Term id="singleFill">single-fill minutes</Term> excluded.
+            Cost vs mid appears only for swaps in the 20 measured tokens with a usable pool price, so some hours have no value.
           </>
         }
         api={[costsUrl]}
@@ -141,7 +141,7 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
         {costs.data && costs.data.length > 0 && <ApiAttribution />}
       </Panel>
 
-      <Panel id="watt" title="Failed attempts by hour" note="Transactions the wallet signed that failed. They still pay base and priority fees." api={[attUrl]}
+      <Panel id="watt" title="Failed attempts by hour" note="Failed transactions still pay base and priority fees. The recorded failure rate divides failures by the sum of recorded failures and successful swaps signed by the wallet." api={[attUrl]}
         computed>
         <Status loading={att.loading} error={att.error} empty={att.data?.length === 0} />
         {!att.loading && rows.length > 0 && (
