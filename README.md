@@ -56,7 +56,8 @@ CoinGecko prices each side of these pools separately. SlotLens flags these pools
 
 - ANT on Meteora: [FJs4…7LXt](https://www.geckoterminal.com/solana/pools/FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt), [7VwJ…x9d](https://www.geckoterminal.com/solana/pools/7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d) and [8GTC…UmpdX](https://www.geckoterminal.com/solana/pools/8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX).
 - ANT on Raydium CLMM: [4v6g…tJV1](https://www.geckoterminal.com/solana/pools/4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1), [2HmU…Tdkv](https://www.geckoterminal.com/solana/pools/2HmUEB8WXgoC797RPh97the6tnJcpp7kHxpQjZRFTdkv) and [AzFm…f8](https://www.geckoterminal.com/solana/pools/AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8).
-- ANT on Meteora DAMM v2 and Orca, respectively: [EHtR…Q6mj](https://www.geckoterminal.com/solana/pools/EHtR531JgXs5KXHH446mWJob8CtTZgw5QhCDXTtiQ6mj) and [J7mE…rsk](https://www.geckoterminal.com/solana/pools/J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk).
+- MPAW / ANT on Meteora DAMM v2: [EHtR…Q6mj](https://www.geckoterminal.com/solana/pools/EHtR531JgXs5KXHH446mWJob8CtTZgw5QhCDXTtiQ6mj).
+- ANT on Orca: [J7mE…rsk](https://www.geckoterminal.com/solana/pools/J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk).
 - OPENAI on PumpSwap: [GeQ8…6aTGE](https://www.geckoterminal.com/solana/pools/GeQ8dQqMZ2q6qwN4GeL3jLVpeUt99BDCAKnX3aF6aTGE).
 
 </details>
