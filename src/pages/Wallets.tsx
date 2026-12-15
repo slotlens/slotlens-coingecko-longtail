@@ -28,10 +28,7 @@ export default function Wallets({ params }: { params: URLSearchParams }) {
         <p>
           Compare hourly swap costs against the CoinGecko <Term id="mid">minute mid</Term> and see what each wallet paid in fees on failed attempts.
         </p>
-        <p>
-          On Dec 12 UTC, the multi-venue trader had a median swap size of $201, with price references for 38% of swaps across 16 pools on four DEXes.
-          The higher-failure trader had a median swap size of $150, with price references for 44% of swaps across six pools on four DEXes.
-        </p>
+        <p>Each demo wallet shows its own collection window below.</p>
         <p>On our roadmap: look up any wallet by address or connect your own, and follow its execution costs live and over time.</p>
         <div className="pills" role="group" aria-label="Demo wallet">
           {DEMO_WALLETS.map((w) => (
