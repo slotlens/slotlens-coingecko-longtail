@@ -10,7 +10,7 @@ The live dashboard reads the production API, which we plan to refresh with a new
 
 Built for the CoinGecko API × Superteam Long Tail hackathon.
 
-[Live dashboard](https://app.slotlens.io) · [Public API docs](https://docs.slotlens.io)
+[Live dashboard](https://app.slotlens.io) · [Public API docs](https://docs.slotlens.io) · [Methodology](https://app.slotlens.io/#/methodology)
 
 ## Setup
 
@@ -38,15 +38,32 @@ Run `npm run build` to produce the static frontend in `dist/`. Run `npm run prev
 
 ## Dec 12 snapshot screenshots
 
-**Tokens** · Swap costs and reference coverage by token.
+**Tokens** · Swap costs and reference coverage by token. SlotLens computed the measured gaps below from CoinGecko minute prices. The venue count varies by minute. A swap contributes to a gap only when another venue has a usable reference.
 
 ![Tokens dashboard showing the Dec 12 snapshot totals, median execution cost and token coverage](docs/screenshots/tokens.jpg)
 
-**Venues** · Pool rankings for ANT sells under $100.
+| Token shown | Median measured gap vs best of N other venues | Traded pool-minutes without a candle | Single-fill pool-minutes | CoinGecko listing | Issuer status |
+| --- | --- | --- | --- | --- | --- |
+| ANT | +16.1 bps vs best of 0–3 other venues observed, over 118,570 swaps with a comparison | 1,334 of 5,405 (24.7%) | 977 | Unlisted | Verified |
+| OPENAI | +90.7 bps vs best of 0–3 other venues observed, over 32,670 swaps with a comparison | 359 of 2,522 (14.2%) | 637 | Listed | Verified |
+
+<details>
+<summary>Pools priced per side for the tokens shown</summary>
+
+CoinGecko prices each side of these pools separately. SlotLens flags these pools and excludes their swaps from the confidence grade’s measured sample.
+
+- ANT on Meteora: [FJs4…7LXt](https://www.geckoterminal.com/solana/pools/FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt), [7VwJ…x9d](https://www.geckoterminal.com/solana/pools/7VwJchiKpGR1W3AiDiwDWwV5V2eLjaxeCBGH6cA5Ax9d) and [8GTC…UmpdX](https://www.geckoterminal.com/solana/pools/8GTCUyGQsVNq7cdWEszyNb6w9uiUo727BdGu6v7UmpdX).
+- ANT on Raydium CLMM: [4v6g…tJV1](https://www.geckoterminal.com/solana/pools/4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1), [2HmU…Tdkv](https://www.geckoterminal.com/solana/pools/2HmUEB8WXgoC797RPh97the6tnJcpp7kHxpQjZRFTdkv) and [AzFm…f8](https://www.geckoterminal.com/solana/pools/AzFmLSSVabxCpcZBL94KDr6EUcCNhS2KYHtwFbWHi3f8).
+- ANT on Meteora DAMM v2 and Orca, respectively: [EHtR…Q6mj](https://www.geckoterminal.com/solana/pools/EHtR531JgXs5KXHH446mWJob8CtTZgw5QhCDXTtiQ6mj) and [J7mE…rsk](https://www.geckoterminal.com/solana/pools/J7mEHdBtAKGUsfiGnk3bL9cRVxqqcqx4HTxXb4wNnrsk).
+- OPENAI on PumpSwap: [GeQ8…6aTGE](https://www.geckoterminal.com/solana/pools/GeQ8dQqMZ2q6qwN4GeL3jLVpeUt99BDCAKnX3aF6aTGE).
+
+</details>
+
+**Venues** · For ANT sells under $100 on Dec 12 UTC, SlotLens ranked three pools by the median measured cost of past swaps against the shared CoinGecko minute mid. The ranked pools had 23,195, 6,418 and 15,245 measured swaps, respectively. The Meteora pool FJs4…7LXt and Raydium CLMM pool 4v6g…tJV1 are flagged as priced per side.
 
 ![Venues dashboard comparing three pools for ANT sells under $100](docs/screenshots/venues.jpg)
 
-**Wallets** · Hourly swap costs and recorded failures for the multi-venue trader.
+**Wallets** · Hourly swap costs and recorded failures for the multi-venue trader, computed by SlotLens from CoinGecko minute prices and Solana transactions.
 
 ![Wallets dashboard showing hourly swap costs, a 5.1% recorded failure rate and fees on failed attempts](docs/screenshots/wallets.jpg)
 
